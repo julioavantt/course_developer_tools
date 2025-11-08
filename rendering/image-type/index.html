@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Images extension</title>
+  <link rel="shortcut icon" href="img/dot.png" type="image/x-icon" />
+  <style>
+   body {
+    display: grid;
+    place-items: center;
+    background-color: black;
+    height: 100vh;
+    overflow: hidden;
+   }
+   img {
+    border: 20px solid white;
+    border-bottom-width: 90px;
+    width: 500px;
+   }
+  </style>
+ </head>
+ <body>
+  <picture>
+   <source srcset="./img/image.avif" type="image/avif" />
+   <source srcset="./img/image.webp" type="image/webp" />
+   <img src="./img/image.jpg" alt="Happiness" />
+  </picture>
+ </body>
+</html>

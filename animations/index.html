@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba Animaciones</title>
+  <style>
+   body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+   }
+
+   .box {
+    width: 100px;
+    height: 100px;
+    background-color: #3498db;
+    animation: moveBox 2s infinite, colorChange 3s infinite;
+   }
+
+   @keyframes moveBox {
+    0% {
+     transform: translateX(0);
+    }
+    50% {
+     transform: translateX(300px);
+    }
+    100% {
+     transform: translateX(0);
+    }
+   }
+
+   @keyframes colorChange {
+    0% {
+     background-color: #3498db;
+    }
+    50% {
+     background-color: #e74c3c;
+    }
+    100% {
+     background-color: #3498db;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <div class="box"></div>
+ </body>
+</html>

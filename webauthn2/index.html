@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prueba WebAuthn</title>
+ </head>
+ <body>
+  <h1>Prueba de WebAuthn</h1>
+  <button id="register">Registrar Credencial</button>
+  <button id="authenticate">Autenticar</button>
+  <p id="status"></p>
+
+  <script>
+   async function register() {
+    const publicKey = {
+     challenge: new Uint8Array(32),
+     rp: { name: "Ejemplo WebAuthn" },
+     user: {
+      id: new Uint8Array(16),
+      name: "usuario@example.com",
+      displayName: "Usuario Ejemplo",
+     },
+     pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+     authenticatorSelection: {
+      residentKey: "preferred",
+      userVerification: "preferred",
+     },
+     timeout: 60000,
+    };
+    try {
+     const credential = await navigator.credentials.create({ publicKey });
+     document.getElementById("status").innerText =
+      "Registro exitoso: " + credential.id;
+     localStorage.setItem("webauthn_credential", JSON.stringify(credential));
+    } catch (err) {
+     document.getElementById("status").innerText =
+      "Error en el registro: " + err;
+    }
+   }
+
+   async function authenticate() {
+    const assertion = {
+     challenge: new Uint8Array(32),
+     allowCredentials: [
+      {
+       id: new Uint8Array(16),
+       type: "public-key",
+      },
+     ],
+     timeout: 60000,
+    };
+    try {
+     const credential = await navigator.credentials.get({
+      publicKey: assertion,
+     });
+     document.getElementById("status").innerText =
+      "Autenticación exitosa: " + credential.id;
+    } catch (err) {
+     document.getElementById("status").innerText =
+      "Error en la autenticación: " + err;
+    }
+   }
+
+   document.getElementById("register").addEventListener("click", register);
+   document
+    .getElementById("authenticate")
+    .addEventListener("click", authenticate);
+  </script>
+ </body>
+</html>

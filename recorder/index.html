@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Recorder</title>
+  <style>
+   @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+   * {
+    font-family: "Roboto";
+   }
+
+   body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100dvh;
+    margin-top: 20px;
+   }
+
+   form {
+    display: flex;
+    justify-content: justify;
+    align-items: center;
+    height: 190px;
+    flex-direction: column;
+    background-color: #ebebeb;
+    padding: 2rem;
+    border-radius: 8px;
+    gap: 0.8rem;
+   }
+
+   form > div {
+    width: 100%;
+   }
+
+   form > div > label {
+    width: 30%;
+    display: inline-block;
+   }
+
+   form > div > input {
+    width: 64%;
+    display: inline-block;
+    border: 0;
+    padding: 3px;
+    border-radius: 8px;
+    height: 24px;
+   }
+
+   h1 {
+    font-weight: 300;
+    margin: 0 0 10px;
+   }
+
+   label {
+    font-weight: 300;
+   }
+
+   input[type="button"] {
+    background-color: #666f88;
+    color: white;
+    border: 0;
+    padding: 0.7rem 1.1rem;
+    font-size: 15px;
+    border-radius: 8px;
+    height: auto;
+    margin-top: 5px;
+    width: 220px;
+   }
+  </style>
+ </head>
+ <body>
+  <form id="contact-form">
+   <h1>Contacto</h1>
+   <div>
+    <label for="nombre">Nombre:</label>
+    <input data-testid="name" type="text" id="nombre" name="nombre" />
+   </div>
+   <div>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" />
+   </div>
+   <div>
+    <input type="button" value="Enviar" onclick="mostrarAlerta()" />
+   </div>
+  </form>
+  <script>
+   function mostrarAlerta() {
+    alert("Clic en botón");
+   }
+  </script>
+ </body>
+</html>

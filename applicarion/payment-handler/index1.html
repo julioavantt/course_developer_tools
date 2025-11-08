@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prueba Payment Handler</title>
+  </head>
+  <body>
+    <h1>Test de Payment Handler</h1>
+    <button id="payButton">Pagar</button>
+
+    <script>
+      // Registrar el Service Worker
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").then(() => {
+          console.log("Service Worker registrado para Payment Handler");
+        });
+      }
+
+      // Función para iniciar la solicitud de pago
+      document
+        .getElementById("payButton")
+        .addEventListener("click", async () => {
+          if (!window.PaymentRequest) {
+            alert("Payment Request API no está soportada en este navegador.");
+            return;
+          }
+
+          const paymentRequest = new PaymentRequest(
+            [{ supportedMethods: "basic-card" }], // Métodos de pago soportados
+            {
+              total: {
+                label: "Total a pagar",
+                amount: { currency: "USD", value: "10.00" },
+              },
+            }
+          );
+
+          try {
+            const response = await paymentRequest.show();
+            console.log("Pago realizado:", response);
+            await response.complete("success");
+            alert("Pago exitoso");
+          } catch (error) {
+            console.error("Error en el pago:", error);
+            alert("Error al procesar el pago");
+          }
+        });
+    </script>
+  </body>
+</html>

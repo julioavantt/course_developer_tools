@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndexedDB</title>
+  <link rel="shortcut icon" href="../dot.png" type="image/x-icon" />
+  <style>
+   @import url("https://fonts.googleapis.com/css2?family=Oxygen:wght@700&display=swap");
+
+   body {
+    font-family: "Oxygen", sans-serif;
+    font-weight: 700;
+    background-color: #019db6;
+    color: white;
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+    h1 {
+     font-size: 4rem;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <h1>IndexedDB</h1>
+  <script>
+   const getIndexedDB = () =>
+    window.indexedDB ??
+    window.mozIndexedDB ??
+    window.webkitIndexedDB ??
+    window.msIndexedDB ??
+    window.shimIndexedDB ??
+    "indexedDB is not supported";
+
+   const indexedDB = getIndexedDB();
+
+   let openDB = indexedDB.open("animals", 1);
+
+   openDB.onerror = (event) => console.error("IndexedDB access Error: ", event);
+
+   openDB.onupgradeneeded = () => {
+    const db = openDB.result;
+
+    const store = db.createObjectStore("cats", {
+     keyPath: "id",
+     autoIncrement: true,
+    });
+
+    store.createIndex("name", ["text"], { unique: true });
+   };
+
+   openDB.onsuccess = (event) => {
+    console.log("IndexedDB access ok:", event.type);
+
+    let db = openDB.result;
+
+    let add = () => {
+     let transaction = db.transaction("cats", "readwrite");
+     let animalsStore = transaction.objectStore("cats");
+
+     animalsStore.add({
+      name: "Gata",
+      legs: 4,
+      sound: "Meoaw",
+     });
+
+     transaction.oncomplete = function (event) {
+      console.log(event.type);
+     };
+    };
+
+    add();
+   };
+  </script>
+ </body>
+</html>

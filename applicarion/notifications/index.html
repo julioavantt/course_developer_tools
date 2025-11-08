@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Notifications</title>
+  <link rel="shortcut icon" href="../dot.png" type="image/x-icon" />
+  <style>
+   @import url("https://fonts.googleapis.com/css2?family=Oxygen:wght@700&display=swap");
+
+   body {
+    font-family: "Oxygen", sans-serif;
+    font-weight: 700;
+    background-color: #f6546a;
+    color: white;
+    height: 100dvh;
+    main {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     height: 100dvh;
+     overflow: hidden;
+     h1 {
+      font-size: 4rem;
+     }
+     section {
+      display: flex;
+      width: 270px;
+      justify-content: center;
+      button {
+       align-items: center;
+       background: #ffffff;
+       border: 0 solid #e2e8f0;
+       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+       box-sizing: border-box;
+       color: #f6546a;
+       display: inline-flex;
+       font-size: 1.3rem;
+       font-weight: 700;
+       height: 56px;
+       justify-content: center;
+       line-height: 24px;
+       overflow-wrap: break-word;
+       padding: 24px 36px;
+       text-decoration: none;
+       width: auto;
+       border-radius: 8px;
+       cursor: pointer;
+       user-select: none;
+       -webkit-user-select: none;
+       touch-action: manipulation;
+      }
+     }
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <main>
+   <h1>Notifications</h1>
+   <section>
+    <button id="notificarBtn">Execute</button>
+   </section>
+  </main>
+  <script>
+   const notificarBtn = document.getElementById("notificarBtn");
+
+   notificarBtn.addEventListener("click", () => {
+    // 1. Solicitar permiso para mostrar notificaciones
+    Notification.requestPermission().then((permission) => {
+     if (permission === "granted") {
+      console.log("Permiso concedido para mostrar notificaciones.");
+
+      // 2. Registrar el Service Worker (si aún no está registrado)
+      if ("serviceWorker" in navigator) {
+       navigator.serviceWorker
+        .register("service-worker.js") // Nombre del archivo Service Worker
+        .then((registration) => {
+         console.log("Service Worker registrado:", registration);
+
+         // 3. Mostrar la notificación (usando el Service Worker)
+         registration.showNotification("¡Hola Julio!", {
+          body: "Esta es una notificación de prueba.",
+          vibrate: [200, 100, 200], // Opcional: vibración
+          data: { url: "https://www.ejemplo.com" }, // Opcional: datos adicionales
+         });
+
+         // 4. (Opcional) Suscribirse a notificaciones push (si es necesario)
+         // Esto se hace generalmente después de registrar el SW y obtener el permiso.
+         // registration.pushManager.subscribe({userVisibleOnly: true})
+         //   .then(subscription => { /* ... */ });
+        })
+        .catch((error) =>
+         console.error("Error al registrar el Service Worker:", error)
+        );
+      } else {
+       console.log("Este navegador no soporta Service Workers.");
+      }
+     } else if (permission === "denied") {
+      console.log("Permiso denegado para mostrar notificaciones.");
+     } else {
+      console.log("Permiso para mostrar notificaciones: ", permission); // 'prompt'
+     }
+    });
+   });
+  </script>
+ </body>
+</html>

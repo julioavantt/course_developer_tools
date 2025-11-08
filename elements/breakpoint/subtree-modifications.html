@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>Subtree modifications</title>
+  <link rel="shortcut icon" href="../img/dot.png" type="image/x-icon" />
+  <style>
+   @import url("https://fonts.googleapis.com/css2?family=Electrolize&display=swap");
+
+   body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Electrolize", sans-serif;
+    background-color: #ffc5d3;
+    flex-direction: column;
+    gap: 2rem;
+   }
+
+   ul {
+    padding: 0;
+   }
+
+   li {
+    list-style: none;
+    color: black;
+    font-weight: 900;
+    font-size: 3rem;
+   }
+
+   button {
+    background-image: linear-gradient(
+     92.88deg,
+     #455eb5 9.16%,
+     #5643cc 43.89%,
+     #673fd7 64.72%
+    );
+    border-radius: 8px;
+    border-style: none;
+    box-sizing: border-box;
+    color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 2rem;
+    font-weight: 500;
+    height: 4rem;
+    padding: 0 1.6rem;
+    text-align: center;
+    text-shadow: rgba(0, 0, 0, 0.25) 0 3px 8px;
+    transition: all 0.5s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    font-family: "Electrolize", sans-serif;
+   }
+
+   button:hover {
+    box-shadow: rgba(80, 63, 205, 0.5) 0 1px 30px;
+    transition-duration: 0.1s;
+   }
+  </style>
+ </head>
+ <body>
+  <ul>
+   <li>1</li>
+   <li>2</li>
+  </ul>
+  <button onclick="add()">Agregar</button>
+  <script>
+   const ul = document.querySelector("ul");
+
+   function add() {
+    const li = document.createElement("li");
+    li.textContent = "nuevo";
+    ul.appendChild(li);
+   }
+  </script>
+ </body>
+</html>

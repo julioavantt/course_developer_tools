@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font origin</title>
+  <link rel="shortcut icon" href="img/dot.png" type="image/x-icon" />
+  <style>
+   html {
+    background-image: url(img/bg.jpg);
+    background-size: cover;
+   }
+   
+   @font-face {
+    font-family: "Arial Black";
+    src: local("Arial Black"), url("./fonts/ariblk.woff2") format("woff2"),
+     url("./fonts/ariblk.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+   }
+
+   * {
+    font-family: "Arial Black", serif;
+   }
+
+   body {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    overflow: hidden;
+   }
+
+   div {
+    height: 150px;
+    width: 400px;
+    color: #51074a;
+    background-color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 8px;
+    font-size: 3rem;
+   }
+  </style>
+ </head>
+ <body>
+  <div>Hai teman</div>
+ </body>
+</html>

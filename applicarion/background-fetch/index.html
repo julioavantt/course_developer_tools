@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Background Fetch</title>
+  <link rel="shortcut icon" href="../dot.png" type="image/x-icon" />
+  <style>
+   @import url("https://fonts.googleapis.com/css2?family=Oxygen:wght@700&display=swap");
+
+   body {
+    font-family: "Oxygen", sans-serif;
+    font-weight: 700;
+    background-color: #3f076e;
+    color: white;
+    height: 100dvh;
+    main {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     height: 100dvh;
+     overflow: hidden;
+     h1 {
+      font-size: 4rem;
+     }
+     section {
+      display: flex;
+      width: 270px;
+      justify-content: space-between;
+      button {
+       align-items: center;
+       background: #ffffff;
+       border: 0 solid #e2e8f0;
+       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+       box-sizing: border-box;
+       color: #3f076e;
+       display: inline-flex;
+       font-size: 1.3rem;
+       font-weight: 700;
+       height: 56px;
+       justify-content: center;
+       line-height: 24px;
+       overflow-wrap: break-word;
+       padding: 24px 36px;
+       text-decoration: none;
+       width: auto;
+       border-radius: 8px;
+       cursor: pointer;
+       user-select: none;
+       -webkit-user-select: none;
+       touch-action: manipulation;
+      }
+     }
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <main>
+   <h1>Background Fetch</h1>
+   <section>
+    <button id="startFetch">Start</button>
+    <button id="stopFetch">Stop</button>
+   </section>
+  </main>
+  <script>
+   const startFetchButton = document.getElementById("startFetch");
+   const stopFetchButton = document.getElementById("stopFetch");
+
+   startFetchButton.addEventListener("click", async () => {
+    try {
+     // Verificar si la API de Background Fetch es compatible
+     if ("BackgroundFetchManager" in self) {
+      // Registrar el background fetch
+      const registration = await navigator.serviceWorker.register("sw.js"); // sw.js es tu archivo de service worker
+
+      // Ejemplo usando un patrón de URL (más flexible)
+      const fetch = await registration.backgroundFetch.fetch(
+       "mi-fetch",
+       ["/data/archivo1.txt"],
+       {
+        icons: [
+         {
+          src: "/icons/icono72.png",
+          sizes: "72x72",
+          type: "image/png",
+         },
+         {
+          src: "/icons/icono192.png",
+          sizes: "192x192",
+          type: "image/png",
+         },
+        ],
+        title: "Mi Background Fetch",
+        downloadTotal: 1000000, // Opcional: proporcionar el tamaño total de la descarga
+       }
+      );
+
+      console.log("Background fetch iniciado:", fetch);
+
+      // Escuchar actualizaciones del fetch
+      fetch.addEventListener("progress", (e) => {
+       console.log("Progreso de Background fetch:", e.progress);
+      });
+
+      fetch.addEventListener("fetchcomplete", (e) => {
+       console.log("Background fetch completado:", e);
+      });
+
+      fetch.addEventListener("fetcherror", (e) => {
+       console.error("Error en Background fetch:", e);
+      });
+     } else {
+      console.error("La API de Background Fetch no es compatible.");
+     }
+    } catch (error) {
+     console.error("Error al iniciar background fetch:", error);
+    }
+   });
+
+   stopFetchButton.addEventListener("click", async () => {
+    try {
+     if ("BackgroundFetchManager" in self) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      for (const registration of registrations) {
+       const fetches = await registration.backgroundFetch.getIds();
+       for (const id of fetches) {
+        const fetch = await registration.backgroundFetch.get(id);
+        if (fetch) {
+         await fetch.abort();
+         console.log(`Background fetch '${id}' abortado.`);
+        }
+       }
+      }
+     } else {
+      console.error("La API de Background Fetch no es compatible.");
+     }
+    } catch (error) {
+     console.error("Error al detener background fetch:", error);
+    }
+   });
+  </script>
+ </body>
+</html>

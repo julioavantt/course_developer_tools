@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORS</title>
+ </head>
+ <body>
+  <h1>CORS</h1>
+  <button onclick="hacerSolicitud()">Make request</button>
+
+  <script>
+   function hacerSolicitud() {
+    fetch("http://localhost:3331/api/read-courses")
+     .then((response) => response.json())
+     .then((data) => console.log(data))
+     .catch((error) => {
+      console.error(error);
+     });
+   }
+  </script>
+ </body>
+</html>

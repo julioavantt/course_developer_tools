@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Prueba de Payment Request</title>
+  </head>
+  <body>
+    <button id="paymentButton">Pagar</button>
+
+    <script>
+      document
+        .getElementById("paymentButton")
+        .addEventListener("click", function () {
+          if (window.PaymentRequest) {
+            const request = new PaymentRequest(
+              [{ supportedMethods: ["https://bobbucks.dev/pay"] }],
+              {
+                total: {
+                  label: "Total",
+                  amount: { currency: "USD", value: "1.00" },
+                },
+              }
+            );
+            request
+              .show()
+              .then((response) => response.complete("success"))
+              .catch((e) => console.error(e));
+          } else {
+            alert("PaymentRequest API not supported.");
+          }
+        });
+    </script>
+  </body>
+</html>

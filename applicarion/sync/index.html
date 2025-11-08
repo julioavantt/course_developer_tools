@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ejemplo de Background Sync</title>
+  </head>
+  <body>
+    <h1>Sincronización en segundo plano</h1>
+
+    <button id="registrarBtn">Registrar tarea de sincronización</button>
+    <button id="desencadenarBtn">Desencadenar tarea</button>
+
+    <script>
+      if ("serviceWorker" in navigator && "BackgroundSyncManager" in window) {
+        navigator.serviceWorker
+          .register("sw.js") // Registra el Service Worker
+          .then((registration) => {
+            console.log("Service Worker registrado:", registration);
+
+            const registrarBtn = document.getElementById("registrarBtn");
+            const desencadenarBtn = document.getElementById("desencadenarBtn");
+
+            registrarBtn.addEventListener("click", () => {
+              registration.sync
+                .register("miTareaDeSincronizacion") // Registra la tarea
+                .then(() => {
+                  console.log("Tarea de sincronización registrada");
+                })
+                .catch((error) => {
+                  console.error("Error al registrar la tarea:", error);
+                });
+            });
+
+            desencadenarBtn.addEventListener("click", () => {
+              // Aquí podrías agregar lógica para desencadenar manualmente la tarea
+              // Esto dependerá de cómo hayas implementado tu Service Worker
+              console.log("Intentando desencadenar la tarea...");
+            });
+          });
+      } else {
+        console.log(
+          "La sincronización en segundo plano no es compatible con este navegador."
+        );
+      }
+    </script>
+  </body>
+</html>

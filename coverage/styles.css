@@ -1,0 +1,23 @@
+* {
+ margin: 0;
+ box-sizing: border-box;
+}
+
+main {
+ height: 100dvh;
+ background-color: #a3a8b7;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ gap: 2rem;
+ div {
+  background-color: #666f88;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+ }
+}
+
+h4 {
+ color: blue;
+}
