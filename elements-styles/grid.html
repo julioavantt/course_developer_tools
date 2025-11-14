@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elements: Grid</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: 400px;
+      }
+
+      .grid-item {
+        background-color: #f38c79;
+        color: white;
+        display: grid;
+        place-items: center;
+        height: 100px;
+        font-size: 20px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a aria-current="page" class="brand" href="/" data-discover="true"
+          ><img src="assets/img/avatar.png" alt="Avatar" /><span
+            >Julio Avantt!</span
+          ></a
+        >
+        <ul class="list">
+          <li>
+            <a href="https://github.com/julioavantt">Github</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/julio-avantt/">Linkedin</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@juniorpride">YouTube</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Elements: Grid</h1>
+      <section>
+        <div class="grid-container">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+          <div class="grid-item">7</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

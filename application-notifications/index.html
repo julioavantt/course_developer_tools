@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application: Notifications</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a aria-current="page" class="brand" href="/" data-discover="true"
+          ><img src="assets/img/avatar.png" alt="Avatar" /><span
+            >Julio Avantt!</span
+          ></a
+        >
+        <ul class="list">
+          <li>
+            <a href="https://github.com/julioavantt">Github</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/julio-avantt/">Linkedin</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@juniorpride">YouTube</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Application: Notifications</h1>
+      <section>
+        <button id="notificarBtn">Execute</button>
+      </section>
+    </main>
+    <script>
+      const notificarBtn = document.getElementById("notificarBtn");
+
+      notificarBtn.addEventListener("click", () => {
+        // 1. Solicitar permiso para mostrar notificaciones
+        Notification.requestPermission().then((permission) => {
+          if (permission === "granted") {
+            console.log("Permiso concedido para mostrar notificaciones.");
+
+            // 2. Registrar el Service Worker (si aún no está registrado)
+            if ("serviceWorker" in navigator) {
+              navigator.serviceWorker
+                .register("service-worker.js") // Nombre del archivo Service Worker
+                .then((registration) => {
+                  console.log("Service Worker registrado:", registration);
+
+                  // 3. Mostrar la notificación (usando el Service Worker)
+                  registration.showNotification("¡Hola Julio!", {
+                    body: "Esta es una notificación de prueba.",
+                    vibrate: [200, 100, 200], // Opcional: vibración
+                    data: { url: "https://www.ejemplo.com" }, // Opcional: datos adicionales
+                  });
+
+                  // 4. (Opcional) Suscribirse a notificaciones push (si es necesario)
+                  // Esto se hace generalmente después de registrar el SW y obtener el permiso.
+                  // registration.pushManager.subscribe({userVisibleOnly: true})
+                  //   .then(subscription => { /* ... */ });
+                })
+                .catch((error) =>
+                  console.error("Error al registrar el Service Worker:", error)
+                );
+            } else {
+              console.log("Este navegador no soporta Service Workers.");
+            }
+          } else if (permission === "denied") {
+            console.log("Permiso denegado para mostrar notificaciones.");
+          } else {
+            console.log("Permiso para mostrar notificaciones: ", permission); // 'prompt'
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application: Cache Api</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a aria-current="page" class="brand" href="/" data-discover="true"
+          ><img src="assets/img/avatar.png" alt="Avatar" /><span
+            >Julio Avantt!</span
+          ></a
+        >
+        <ul class="list">
+          <li>
+            <a href="https://github.com/julioavantt">Github</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/julio-avantt/">Linkedin</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@juniorpride">YouTube</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Application: Cache Api</h1>
+      <section>
+        <button id="save">Save</button>
+        <button id="read">Read</button>
+        <button id="clear">Clear</button>
+      </section>
+      <p></p>
+    </main>
+    <script>
+      const CACHE_NAME = "countries";
+      const URL = "https://restcountries.com/v3.1/all?fields=name,flags";
+
+      const save = document.querySelector("#save");
+      const read = document.querySelector("#read");
+      const clear = document.querySelector("#clear");
+      const message = document.querySelector("p");
+
+      save.addEventListener("click", () => {
+        message.textContent = "";
+        fetch(URL)
+          .then((response) =>
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(URL, response);
+              message.textContent = "Saved in cache";
+            })
+          )
+          .catch((err) => (message.textContent = "Error"));
+      });
+
+      read.addEventListener("click", () => {
+        message.textContent = "";
+        caches.match(URL).then(function (response) {
+          if (response) {
+            response
+              .json()
+              .then(
+                (data) =>
+                  (message.textContent =
+                    "Readed from cache: " + JSON.stringify(data))
+              );
+          } else message.textContent = "Not found in cache";
+        });
+      });
+
+      clear.addEventListener("click", () => {
+        message.textContent = "";
+        caches
+          .delete(CACHE_NAME)
+          .then(() => (message.textContent = "Cache cleaned"));
+      });
+    </script>
+  </body>
+</html>

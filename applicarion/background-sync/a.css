@@ -1,7 +1,0 @@
-body {
-  font-family: "Arial Black", sans-serif;
-}
-@font-face {
-  font-family: "Arial Black";
-  src: local("Arial Black"), url("arial_black.woff2") format("woff2");
-}
